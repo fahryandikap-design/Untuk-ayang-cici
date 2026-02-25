@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Untuk ayangg ku tobrut❤️</title>
+    <title>Spesial Untuk Cici Sayang ❤️</title>
     <style>
         body {
             background-color: #ffebee;
@@ -14,62 +14,116 @@
             margin: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
+            position: relative;
         }
+
+        /* Animasi Hati Jatuh */
+        .heart-drop {
+            position: absolute;
+            top: -10%;
+            color: #e91e63;
+            font-size: 20px;
+            user-select: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
         .container {
             text-align: center;
             background: white;
             padding: 30px;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            max-width: 400px;
+            max-width: 320px;
+            width: 90%;
             position: relative;
+            z-index: 10;
+            border: 2px solid #ffc1e3;
         }
-        h1 { color: #d81b60; font-size: 24px; }
-        p { color: #555; }
-        .buttons { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+
+        h1 { color: #d81b60; font-size: 22px; margin-bottom: 10px; }
+        p { color: #555; font-size: 16px; line-height: 1.4; }
+        
+        .buttons { 
+            margin-top: 30px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            gap: 15px; 
+            min-height: 50px;
+        }
         
         button {
-            padding: 10px 25px;
+            padding: 12px 20px;
             font-size: 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: none;
             cursor: pointer;
             font-weight: bold;
             transition: 0.3s;
         }
-        #btnSiap { background-color: #e91e63; color: white; }
-        #btnGak { background-color: #cfd8dc; color: #546e7a; position: absolute; }
+
+        #btnSiap { 
+            background-color: #e91e63; 
+            color: white;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+        }
+
+        #btnGak { 
+            background-color: #eceff1; 
+            color: #546e7a; 
+            position: absolute; 
+            z-index: 11;
+        }
         
         .hidden { display: none; }
-        .gif { width: 150px; margin-bottom: 20px; }
+        .gif { width: 130px; margin-bottom: 15px; border-radius: 15px; }
     </style>
 </head>
 <body>
 
     <div class="container" id="mainCard">
         <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6bm94bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/T86v4H0I9Y06U6X3pM/giphy.gif" class="gif" alt="cute cat">
-        <h1>Hai Cantik! ❤️</h1>
-        <p id="teks">Aku cuma mau nanya satu hal...</p>
-        <p><strong>ayanggg mau gak nanti pas ketemu sama aku, kita main ke hotel</strong></p>
+        <h1>Hai Cici Sayang! ❤️</h1>
+        <p>Aku mau nanya sesuatu yang serius nih...</p>
+        <p><strong>Cici mau nggak nanti pas kita ketemu, kita beneran habisin waktu berdua aja biar puas manja-manjaannya? ✨</strong></p>
         
         <div class="buttons">
-            <button id="btnSiap" onclick="terima()">Mau!</button>
-            <button id="btnGak" onmouseover="lari()">Gak!</button>
+            <button id="btnSiap" onclick="terima()">Mau Banget!</button>
+            <button id="btnGak" onmouseover="lari()" onclick="lari()">Gak Mau</button>
         </div>
     </div>
 
     <div class="container hidden" id="successCard">
         <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcm5nMXZueG1qbnZ3bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBsh7Y9m1B0e9D5/giphy.gif" class="gif">
-        <h1>Yeeeaaay! ❤️</h1>
-        <p>I Love You Sayang! Tenang aja aku bakal pelan pelan dan manjain ayanggg</p>
+        <h1>Yeeeaaay! Makasih Cici ❤️</h1>
+        <p>I Love You Sayang! Janji deh nanti bakal aku manjain banget dan bikin Cici seneng terus! 🌹</p>
     </div>
 
     <script>
+        // Efek Hati Jatuh Otomatis
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-drop');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.opacity = Math.random();
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // Fungsi Tombol Kabur
         function lari() {
             const btn = document.getElementById('btnGak');
-            // Membuat tombol lari ke posisi acak
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            // Menghitung batas aman agar tombol tidak keluar layar
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
             
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
@@ -78,6 +132,11 @@
         function terima() {
             document.getElementById('mainCard').classList.add('hidden');
             document.getElementById('successCard').classList.remove('hidden');
+            
+            // Efek tambahan saat diterima
+            for(let i=0; i<20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
         }
     </script>
 </body>
