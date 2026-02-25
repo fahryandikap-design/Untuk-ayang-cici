@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk ayangg ku tobrut❤️</title>
+    <style>
+        body {
+            background-color: #ffebee;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            position: relative;
+        }
+        h1 { color: #d81b60; font-size: 24px; }
+        p { color: #555; }
+        .buttons { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+        
+        button {
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        #btnSiap { background-color: #e91e63; color: white; }
+        #btnGak { background-color: #cfd8dc; color: #546e7a; position: absolute; }
+        
+        .hidden { display: none; }
+        .gif { width: 150px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp1eXp6bm94bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/T86v4H0I9Y06U6X3pM/giphy.gif" class="gif" alt="cute cat">
+        <h1>Hai Cantik! ❤️</h1>
+        <p id="teks">Aku cuma mau nanya satu hal...</p>
+        <p><strong>ayanggg mau gak nanti pas ketemu sama aku, kita main ke hotel</strong></p>
+        
+        <div class="buttons">
+            <button id="btnSiap" onclick="terima()">Mau!</button>
+            <button id="btnGak" onmouseover="lari()">Gak!</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="successCard">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcm5nMXZueG1qbnZ3bm1qbnZ3bm1qbnZ3bm1qbnZ3bm1qJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/L4lvBsh7Y9m1B0e9D5/giphy.gif" class="gif">
+        <h1>Yeeeaaay! ❤️</h1>
+        <p>I Love You Sayang! Tenang aja aku bakal pelan pelan dan manjain ayanggg</p>
+    </div>
+
+    <script>
+        function lari() {
+            const btn = document.getElementById('btnGak');
+            // Membuat tombol lari ke posisi acak
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function terima() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('successCard').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
